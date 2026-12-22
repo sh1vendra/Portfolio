@@ -401,13 +401,6 @@
 .hero-copy h1 > span:not(.accent-dot) {
   color: var(--muted);
 }
-.hero-nickname {
-  display: block;
-  margin-top: 8px;
-  font-size: clamp(16px, 0.23em, 24px);
-  line-height: 1.3;
-  letter-spacing: 0;
-}
 .hero-role {
   display: flex;
   justify-content: center;

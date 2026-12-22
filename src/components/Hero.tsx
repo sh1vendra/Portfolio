@@ -12,6 +12,21 @@ const roles = [
   'Hackathon Winner',
 ]
 
+function HeroPortrait({ photo, alt }: { photo: 'sunset' | 'white-shirt'; alt: string }) {
+  return (
+    <motion.figure
+      initial={{ opacity: 0, y: 14 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.6, delay: 0.15 }}
+      className={`hero-portrait portrait-${photo}`}
+    >
+      <div className="portrait-photo">
+        <img src={`/assets/hero-${photo}.webp`} alt={alt} fetchPriority="high" />
+      </div>
+    </motion.figure>
+  )
+}
+
 export default function Hero() {
   const typedRef = useRef<HTMLSpanElement>(null)
   const reducedMotion = useReducedMotion()
@@ -35,6 +50,7 @@ export default function Hero() {
       <div className="hero-atmosphere" aria-hidden="true" />
       <div className="section-container hero-container">
         <div className="hero-layout">
+          <HeroPortrait photo="sunset" alt="Shivendra Bhagat overlooking the coast at sunset" />
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
@@ -56,18 +72,8 @@ export default function Hero() {
                 ↳
               </span>
               <span className="sr-only">{roles.join(', ')}</span>
-              <span
-                className="role-text"
-                data-longest-role="Student Leader & Athlete"
-                aria-hidden="true"
-              >
-                <span className="role-line">
-                  {reducedMotion ? (
-                    <span>Full-Stack AI Engineer</span>
-                  ) : (
-                    <span ref={typedRef} />
-                  )}
-                </span>
+              <span className="role-text" aria-hidden="true">
+                {reducedMotion ? 'Full-Stack AI Engineer' : <span ref={typedRef} />}
               </span>
             </div>
             <div className="hero-education">
@@ -79,7 +85,7 @@ export default function Hero() {
                 </span>
                 <span className="gpa-divider" />
                 <span>
-                  3.90 <small>Overall GPA</small>
+                  3.91 <small>Overall GPA</small>
                 </span>
               </p>
             </div>
@@ -90,29 +96,7 @@ export default function Hero() {
               </p>
             </div>
           </motion.div>
-          <motion.figure
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.15 }}
-            className="hero-portrait"
-          >
-            <div className="portrait-frame">
-              <div className="portrait-photo">
-                <img
-                  src="/assets/portrait.jpg"
-                  alt="Portrait of Shivendra Bhagat in a light blue button-up shirt"
-                  width="1280"
-                  height="1920"
-                  fetchPriority="high"
-                />
-              </div>
-              <span className="portrait-corner corner-top" aria-hidden="true" />
-              <span className="portrait-corner corner-bottom" aria-hidden="true" />
-            </div>
-            <figcaption>
-              <span>THE PERSON BEHIND THE CODE</span>
-            </figcaption>
-          </motion.figure>
+          <HeroPortrait photo="white-shirt" alt="Shivendra Bhagat in a white shirt and red tie" />
         </div>
       </div>
     </section>

@@ -118,4 +118,4 @@ The test suite covers source discovery, filename caption cleanup, date handling,
 - Website: [shivendrabhagat.com](https://shivendrabhagat.com)
 - LinkedIn: [linkedin.com/in/shivendrabhagat](https://www.linkedin.com/in/shivendrabhagat/)
 - GitHub: [github.com/sh1vendra](https://github.com/sh1vendra)
-- Email: [shivendra@txstate.edu](mailto:shivendra@txstate.edu)
+- Email: [shivendrabhagat007@gmail.com](mailto:shivendrabhagat007@gmail.com)

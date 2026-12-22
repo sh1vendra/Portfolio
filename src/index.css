@@ -356,7 +356,6 @@
   display: none;
 }
 
-/* The full photo sits within its own blue-hour atmosphere; no destructive crop. */
 .hero-section {
   position: relative;
   min-height: min(900px, 100svh);
@@ -373,71 +372,67 @@
 }
 .hero-container {
   position: relative;
+  max-width: 1400px;
+  padding-inline: 4%;
   padding-top: 150px;
   padding-bottom: 32px;
 }
 .hero-layout {
-  display: flex;
+  display: grid;
+  grid-template-columns: 26.5% minmax(0, 1fr) 26.5%;
   align-items: center;
-  justify-content: space-between;
-  gap: 60px;
+  gap: 3.9%;
 }
 .hero-copy {
-  flex: 1;
   min-width: 0;
+  text-align: center;
 }
 .hero-eyebrow {
+  justify-content: center;
   margin-bottom: 26px;
 }
 .hero-copy h1 {
   font-weight: 500;
-  font-size: clamp(64px, 7.9vw, 110px);
+  font-size: min(7.8vw, 110px);
   line-height: 1.01;
   letter-spacing: -0.072em;
-  margin: 0 0 25px -5px;
+  margin: 0 0 25px;
 }
 .hero-copy h1 > span:not(.accent-dot) {
   color: var(--muted);
 }
 .hero-role {
   display: flex;
+  justify-content: center;
   align-items: baseline;
   color: var(--accent);
   font-size: clamp(16.8px, 1.8vw, 22.8px);
   font-weight: 500;
-  min-height: 58px;
-  white-space: nowrap;
+  line-height: 1.3;
+  min-height: 2.9em;
 }
 .role-prefix {
-  margin-right: 12px;
-  font-size: 26.4px;
+  margin-right: 0.45em;
+  font-size: 1.15em;
 }
 .role-text {
-  display: inline-grid;
-  text-align: left;
-}
-.role-text::after {
-  content: attr(data-longest-role) '|';
-  grid-area: 1 / 1;
-  visibility: hidden;
-  pointer-events: none;
-}
-.role-line {
-  grid-area: 1 / 1;
+  text-wrap: balance;
 }
 .typed-cursor {
   margin-left: 2px;
 }
 .hero-education {
   color: var(--muted);
-  font-size: 15.6px;
+  font-size: clamp(13px, 1.18vw, 15.6px);
   line-height: 1.85;
+  text-wrap: balance;
 }
 .hero-gpa {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr;
+  max-width: 260px;
+  margin: 20px auto 0;
   align-items: center;
-  gap: 22px;
-  margin-top: 20px;
   color: var(--text);
   font-size: 25.2px;
   font-weight: 600;
@@ -468,69 +463,54 @@
   font-size: 13.2px;
 }
 .hero-portrait {
+  --curve: min(7vw, 100px);
+  --inset: clamp(5px, 0.6vw, 8px);
   position: relative;
-  width: 280px;
-  flex-shrink: 0;
-  margin: 0 22px 0 0;
-}
-.hero-portrait::before {
-  content: '';
-  position: absolute;
-  inset: -20% -25%;
-  z-index: -1;
-  background: radial-gradient(ellipse, rgba(29, 103, 145, 0.14), transparent 65%);
-  filter: blur(25px);
-}
-.portrait-frame {
-  position: relative;
-  padding: 8px;
+  margin: 0;
+  padding: var(--inset);
   border: 1px solid var(--line);
-  border-radius: 100px 14px 14px 14px;
+  border-radius: var(--curve) 14px 14px 14px;
   background: var(--surface);
 }
+.portrait-white-shirt {
+  border-radius: 14px var(--curve) 14px 14px;
+}
 .portrait-photo {
+  position: relative;
+  aspect-ratio: 698 / 900;
   overflow: hidden;
-  border-radius: 93px 8px 8px 8px;
+  border-radius: calc(var(--curve) - var(--inset)) 8px 8px 8px;
 }
-.portrait-frame img {
-  display: block;
-  transform: scale(1.25);
-  transform-origin: 50% 85%;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 2 / 3;
-  object-fit: contain;
-  border-radius: 93px 8px 8px 8px;
+.portrait-white-shirt .portrait-photo {
+  border-radius: 8px calc(var(--curve) - var(--inset)) 8px 8px;
 }
-.portrait-corner {
+/* Keep the approved framing relative to the visible portrait at every size. */
+.portrait-photo img {
   position: absolute;
-  width: 23px;
-  height: 23px;
-  border-color: var(--accent);
+  max-width: none;
+  height: auto;
+  width: 101%;
+  left: -0.8%;
+  top: -18%;
 }
-.corner-top {
-  top: -1px;
-  right: -1px;
-  border-top: 1px solid;
-  border-right: 1px solid;
-  border-top-right-radius: 14px;
-  color: var(--accent);
+.portrait-white-shirt img {
+  width: 120%;
+  left: -19.8%;
+  top: -63.2%;
 }
-.corner-bottom {
-  bottom: -1px;
-  left: -1px;
-  border-bottom: 1px solid;
-  border-left: 1px solid;
-  border-bottom-left-radius: 14px;
-  color: var(--accent);
+.hero-portrait::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border: 1px solid var(--accent);
+  border-radius: var(--curve) 14px 14px 14px;
+  mask:
+    linear-gradient(black 0 0) top right / 23px 23px no-repeat,
+    linear-gradient(black 0 0) bottom left / 23px 23px no-repeat;
+  pointer-events: none;
 }
-.hero-portrait figcaption {
-  display: flex;
-  align-items: center;
-  color: var(--quiet);
-  font-size: 9.6px;
-  letter-spacing: 0.13em;
-  margin-top: 17px;
+.portrait-white-shirt::after {
+  transform: scaleX(-1);
 }
 
 .page-section {
@@ -1507,19 +1487,6 @@
   .nav-inner {
     gap: 20px;
   }
-  .hero-layout {
-    gap: 30px;
-  }
-  .hero-portrait {
-    width: 240px;
-    margin-right: 0;
-  }
-  .hero-copy h1 {
-    font-size: clamp(60px, 8.5vw, 90px);
-  }
-  .hero-role {
-    font-size: 16.8px;
-  }
   .about-card {
     padding: 20px;
   }
@@ -1570,53 +1537,30 @@
     padding-bottom: 26px;
   }
   .hero-layout {
-    flex-direction: column-reverse;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
     gap: 36px;
   }
   .hero-portrait {
-    width: 190px;
-  }
-  .portrait-frame {
-    padding: 6px;
-    border-top-left-radius: 65px;
-  }
-  .portrait-photo {
-    border-top-left-radius: 60px;
-  }
-  .portrait-frame img {
-    border-top-left-radius: 60px;
-  }
-  .hero-portrait figcaption {
-    font-size: 7.2px;
-    margin-top: 10px;
+    --curve: min(17vw, 80px);
+    --inset: 6px;
+    width: min(77vw, 340px);
   }
   .hero-copy {
     width: 100%;
-    text-align: center;
   }
   .hero-eyebrow {
-    justify-content: center;
     margin-bottom: 19px;
   }
   .hero-copy h1 {
-    font-size: clamp(62px, 12.5vw, 90px);
-    margin-left: 0;
+    font-size: min(16vw, 90px);
     margin-bottom: 22px;
   }
   .hero-role {
-    justify-content: center;
     font-size: clamp(13px, 4.6vw, 16.8px);
-    min-height: 44px;
-  }
-  .role-prefix {
-    margin-right: 8px;
-    font-size: 22px;
   }
   .hero-education {
     font-size: 13.2px;
-  }
-  .hero-gpa {
-    justify-content: center;
   }
   .hero-personal {
     margin-top: 22px;

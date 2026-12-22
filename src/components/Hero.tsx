@@ -66,6 +66,7 @@ export default function Hero() {
               <br />
               <span>Bhagat</span>
               <span className="accent-dot">.</span>
+              <span className="hero-nickname">(Shiv)</span>
             </h1>
             <div className="hero-role">
               <span className="role-prefix" aria-hidden="true">

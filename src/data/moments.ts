@@ -16,7 +16,6 @@ const manualMomentOrder = [
   'Cal Hacks 2026 @San Francisco.jpg',
   'Computer Sciecle Excellence Awardee.jpg',
   'Tech Startup Meetup @Houston TX.jpg',
-  'SXSW 2026 @Austin TX.jpg',
   'HackRice Rice University 2026 3.JPG',
   'HackRice Rice University 2026 4.jpg',
   'HackRice Rice University 2026.jpg',

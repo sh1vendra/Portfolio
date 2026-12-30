@@ -3,7 +3,7 @@ export default function Footer() {
     <footer className="site-footer">
       <div className="section-container">
         <div className="footer-baseline">
-          <p>&copy; 2026 Shivendra Bhagat. All Rights Reserved.</p>
+          <p>&copy; 2027 Shivendra Bhagat. All Rights Reserved.</p>
           <a href="#hero">
             BACK TO TOP <span aria-hidden="true">↑</span>
           </a>
